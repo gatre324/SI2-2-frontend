@@ -1,0 +1,1 @@
+export { insurancesApi } from './insurancesApi';
