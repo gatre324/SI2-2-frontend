@@ -4,11 +4,6 @@ import {
   ArrowLeft,
   Edit,
   Shield,
-  Building2,
-  Calendar,
-  Percent,
-  Clock,
-  FileText,
 } from 'lucide-react';
 import { insurancesApi } from '../services/insurancesApi';
 import {

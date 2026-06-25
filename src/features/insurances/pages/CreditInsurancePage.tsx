@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
@@ -8,19 +7,13 @@ import {
   CheckCircle,
   XCircle,
   Clock,
-  MoreVertical,
 } from 'lucide-react';
-import {
-  insurancesApi,
-} from '../services/insurancesApi';
-import type { CreditInsuranceList, CreditInsuranceSummary } from '../types/insurance.types';
+import { insurancesApi } from '../services/insurancesApi';
 import { STATUS_LABELS } from '../types/insurance.types';
 
 export function CreditInsurancePage() {
   const { creditId } = useParams<{ creditId: string }>();
   const queryClient = useQueryClient();
-  const [showAddModal, setShowAddModal] = useState(false);
-
   const { data: insurances = [], isLoading } = useQuery({
     queryKey: ['credit-insurances', creditId],
     queryFn: () => insurancesApi.getCreditInsurances(Number(creditId)),

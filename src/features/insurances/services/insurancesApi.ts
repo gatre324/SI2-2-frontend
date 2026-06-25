@@ -103,9 +103,14 @@ export const insurancesApi = {
       balance?: number;
     }
   ): Promise<PremiumCalculationResult> => {
+    const query: Record<string, string | number | boolean> = {
+      loan_amount: params.loan_amount,
+      loan_term_months: params.loan_term_months,
+    };
+    if (params.balance != null) query.balance = params.balance;
     return apiClient.get<PremiumCalculationResult>(
       `/insurances/products/${productId}/insurances/calculate/`,
-      { params }
+      query
     );
   },
 

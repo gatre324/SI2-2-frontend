@@ -26,7 +26,7 @@ export default function SubscriptionSuccessPage() {
   const sessionId = searchParams.get('session_id');
   const messageFromState = location.state?.message;
   const [planName, setPlanName] = useState<string>(location.state?.planName || 'Plan');
-  const [trialDays, setTrialDays] = useState<number>(location.state?.trialDays || 0);
+  const [trialDays] = useState<number>(location.state?.trialDays || 0);
   const [verificationStatus, setVerificationStatus] = useState<'loading' | 'success' | 'error' | 'none'>('loading');
   const [subscriptionData, setSubscriptionData] = useState<VerifyPaymentResponse | null>(null);
   const [errorMessage, setErrorMessage] = useState<string>('');

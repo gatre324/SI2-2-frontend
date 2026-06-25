@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, Edit, Trash2, Search, Building2 } from 'lucide-react';
 import { insurancesApi } from '../services/insurancesApi';
-import type { Insurer } from '../types/insurance.types';
 
 export function InsurerListPage() {
   const queryClient = useQueryClient();

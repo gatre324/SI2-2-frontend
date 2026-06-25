@@ -4,9 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Save, Plus, Trash2 } from 'lucide-react';
 import { insurancesApi } from '../services/insurancesApi';
 import type {
-  Insurance,
   CreateInsuranceData,
-  Insurer,
   InsuranceCoverage,
 } from '../types/insurance.types';
 import {
@@ -45,7 +43,7 @@ export function InsuranceFormPage() {
 
   const [coverages, setCoverages] = useState<Omit<InsuranceCoverage, 'id' | 'insurance'>[]>([]);
 
-  const { data: insurers = [], isLoading: insurersLoading } = useQuery({
+  const { data: insurers = [] } = useQuery({
     queryKey: ['insurers'],
     queryFn: insurancesApi.listInsurers,
   });

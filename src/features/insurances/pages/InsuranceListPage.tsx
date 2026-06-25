@@ -11,7 +11,6 @@ import {
   Shield,
 } from 'lucide-react';
 import { insurancesApi } from '../services/insurancesApi';
-import type { InsuranceList } from '../types/insurance.types';
 import { INSURANCE_TYPE_LABELS } from '../types/insurance.types';
 
 export function InsuranceListPage() {
